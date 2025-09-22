@@ -9,7 +9,7 @@ class OrderDAO:
             raise ValueError("Customer does not exist")
         total_amount=0
         for it in items:
-            prod=self.sb.table("products").select("*").eq("pro_id",it["pro_id"]).limit(1).execute()
+            prod=self.sb.table("products").select("*").eq("prod_id",it["prod_id"]).limit(1).execute()
             if not prod.data:
                 raise ValueError(f"Product ID {it['prod_id']} does not exist")
             if prod.data[0]["stock"] < it["quantity"]:

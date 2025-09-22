@@ -3,6 +3,7 @@ import argparse
 import json
 from src.services.product_service import ProductService, ProductError
 from src.services.customer_service import CustomerServices, CustomerError
+from src.services.order_service import OrderService, OrderError
 from src.services import order_service
 from src.services.payment_service import PaymentService, PaymentError
 from src.dao import report_dao
@@ -11,6 +12,7 @@ from src.dao import report_dao
 product_service = ProductService()
 customer_service = CustomerServices()
 payment_service = PaymentService()
+order_service = OrderService()
 
 # ----------------- Product Commands -----------------
 def cmd_product_add(args):
